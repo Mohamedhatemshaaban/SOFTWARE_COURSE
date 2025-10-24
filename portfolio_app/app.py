@@ -115,4 +115,8 @@ def dashboard():
     return render_template('dashboard.html', user=user, items=items)
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    host = os.environ.get('FLASK_RUN_HOST', '127.0.0.1')
+    port = int(os.environ.get('FLASK_RUN_PORT', 5000))
+    debug = os.environ.get('FLASK_DEBUG', '1') == '1'
+    print(f"Starting app on http://{host}:{port} (debug={debug})")
+    app.run(host=host, port=port, debug=debug)
