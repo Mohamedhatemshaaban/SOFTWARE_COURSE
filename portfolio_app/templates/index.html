@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Home — Portfolio App{% endblock %}
+{% block content %}
+<section class="hero">
+	<div class="hero-inner">
+		<h1>Modern portfolio starter</h1>
+		<p>Register and showcase projects with a clean modern UI built on Flask and HTML5.</p>
+		<div class="cta">
+			<a class="btn" href="{{ url_for('register') }}">Get Started</a>
+			<a class="btn subtle" href="{{ url_for('login') }}">Sign in</a>
+		</div>
+	</div>
+</section>
+
+<section class="grid">
+	<article class="card">
+		<h3>Clean UI</h3>
+		<p>Responsive, minimal and professional layout.</p>
+	</article>
+	<article class="card">
+		<h3>Fast Backend</h3>
+		<p>Flask + SQLite for a lightweight stack.</p>
+	</article>
+	<article class="card">
+		<h3>Easy Auth</h3>
+		<p>Secure registration and login with hashed passwords.</p>
+	</article>
+</section>
+{% endblock %}
