@@ -1,7 +1,16 @@
+import sys
 import os
 import sqlite3
-from flask import Flask, render_template, request, redirect, url_for, session, g
-from werkzeug.security import generate_password_hash, check_password_hash
+try:
+    from flask import Flask, render_template, request, redirect, url_for, session, g
+    from werkzeug.security import generate_password_hash, check_password_hash
+except ModuleNotFoundError as e:
+    print(f"Missing dependency: {e.name}")
+    print("Fix: create and activate a virtual environment and install Flask:")
+    print("  python -m venv venv")
+    print(r"  .\venv\Scripts\Activate.ps1   (PowerShell) or .\venv\Scripts\activate (cmd)")
+    print("  pip install Flask")
+    sys.exit(1)
 
 app = Flask(__name__, static_folder='static', template_folder='templates')
 app.secret_key = os.environ.get('SECRET_KEY', 'dev_secret_key')
@@ -113,6 +122,3 @@ def dashboard():
         {'title': 'Data Viz', 'desc': 'Interactive charts.', 'tags': ['Python', 'D3']}
     ]
     return render_template('dashboard.html', user=user, items=items)
-
-if __name__ == '__main__':
-    app.run(debug=True)
